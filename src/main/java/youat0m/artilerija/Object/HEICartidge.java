@@ -6,6 +6,11 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.Projectile;
 
 public class HEICartidge extends Cartridge implements ICartridge{
+
+    public HEICartidge(float weight, float power, float charge) {
+        super(weight, power, charge);
+    }
+
     @Override
     public void explode(Projectile projectile, Entity target) {
         if(target instanceof Damageable d) d.damage(getWeight()*5);
@@ -14,8 +19,8 @@ public class HEICartidge extends Cartridge implements ICartridge{
 
     @Override
     public void explode(Projectile projectile, Block target) {
-        target.getLocation().createExplosion(this.getPower()/2);
-        target.getLocation().createExplosion(this.getPower()*2, false, false);
+        target.getLocation().getWorld().createExplosion(target.getLocation(), this.getPower()/2);
+        target.getLocation().getWorld().createExplosion(target.getLocation(), this.getPower()*2, false, false);
         projectile.remove();
     }
 }

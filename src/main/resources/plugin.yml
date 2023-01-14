@@ -1,7 +1,7 @@
 name: Artilerija
 version: '${project.version}'
 main: youat0m.artilerija.Artilerija
-api-version: 1.18
+api-version: 1.16
 authors: [ YouAt0m, buggs ]
 commands:
   shoot:

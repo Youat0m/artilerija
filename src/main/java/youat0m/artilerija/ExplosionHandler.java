@@ -12,7 +12,7 @@ public class ExplosionHandler implements Listener {
     public void onHit(ProjectileHitEvent e){
         NamespacedKey key = Artilerija.getInstance().getProjectileKey();
         PersistentDataContainer container = e.getEntity().getPersistentDataContainer();
-        if(container.has(key)) {
+        if(container.has(key, Cartridge.getEmpty())) {
             Cartridge c = container.get(key, Cartridge.getEmpty());
             if(e.getHitBlock() != null){
                 c.explode(e.getEntity(), e.getHitBlock());

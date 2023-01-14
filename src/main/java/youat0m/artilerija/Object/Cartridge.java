@@ -42,32 +42,23 @@ public class Cartridge implements ICartridge {
     }
 
 
-    public static ItemStack createItem(float power, float weight, float charge){
+    public ItemStack createItem(){
         ItemStack projectile = new ItemStack(Material.POISONOUS_POTATO);
         ItemMeta meta = projectile.getItemMeta();
         meta.setCustomModelData(715122);
         meta.displayName(Component.text("снаряд").color(NamedTextColor.RED));
         meta.lore(Component.empty().append(Component.text("Сила взрыва: " + power)).append(Component.text("Вес снаряда: " + weight)).append(Component.text("Заряд: "+ charge)).children());
         PersistentDataContainer container = meta.getPersistentDataContainer();
-        container.set(plugn.getPowerKey(), PersistentDataType.FLOAT, power);
-        container.set(plugn.getWeightKey(), PersistentDataType.FLOAT, weight);
-        container.set(plugn.getChargeKey(), PersistentDataType.FLOAT, charge);
+        container.set(plugn.getProjectileKey(), getEmpty(), this);
         projectile.setItemMeta(meta);
         return projectile;
     }
 
-    public static ItemStack createItem(Cartridge cartridge){
-        return createItem(cartridge.power, cartridge.getWeight(), cartridge.getCharge());
-    }
-
     public static Optional<Cartridge> getProjectileFromItem(ItemStack stack){
-        if(stack.getItemMeta() == null) return Optional.empty();
-        PersistentDataContainer container = stack.getItemMeta().getPersistentDataContainer();
-        if(container.has(plugn.getPowerKey()) && container.has(plugn.getWeightKey()) && container.has(plugn.getChargeKey())){
-            return Optional.of(new Cartridge(container.get(plugn.getWeightKey(), PersistentDataType.FLOAT),
-                    container.get(plugn.getPowerKey(), PersistentDataType.FLOAT),
-                    container.get(plugn.getChargeKey(), PersistentDataType.FLOAT)));
-        }else return Optional.empty();
+        if(stack.getItemMeta().getPersistentDataContainer().has(plugn.getProjectileKey(), Cartridge.getEmpty())){
+            return Optional.of(stack.getItemMeta().getPersistentDataContainer().get(plugn.getProjectileKey(), Cartridge.getEmpty()));
+        }else
+            return Optional.empty();
     }
 
     public float getPower() {

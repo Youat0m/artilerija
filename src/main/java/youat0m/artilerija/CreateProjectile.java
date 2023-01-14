@@ -13,10 +13,10 @@ public class CreateProjectile implements CommandExecutor {
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if(sender instanceof Player p){
             if(args.length > 3 && args[3].equals("HEI")){
-                p.getInventory().addItem(HEICartidge.createItem(Float.parseFloat(args[0]), Float.parseFloat(args[1]), Float.parseFloat(args[2])));
+                p.getInventory().addItem(new HEICartidge(Float.parseFloat(args[0]), Float.parseFloat(args[1]), Float.parseFloat(args[2])).createItem());
                 return true;
             }
-            p.getInventory().addItem(Cartridge.createItem(Float.parseFloat(args[0]), Float.parseFloat(args[1]), Float.parseFloat(args[2])));
+            p.getInventory().addItem(new Cartridge(Float.parseFloat(args[0]), Float.parseFloat(args[1]), Float.parseFloat(args[2])).createItem());
             return true;
         }
         return false;

@@ -1,14 +1,12 @@
 package youat0m.artilerija.Object;
 
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.server.v1_16_R3.EntityTypes;
 import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
-import org.bukkit.craftbukkit.v1_18_R2.CraftWorld;
-import org.bukkit.craftbukkit.v1_18_R2.entity.CraftEntity;
+import org.bukkit.craftbukkit.v1_16_R3.CraftWorld;
+import org.bukkit.craftbukkit.v1_16_R3.entity.CraftEntity;
 import org.bukkit.entity.Arrow;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
@@ -30,13 +28,19 @@ public class ArtGunStand implements Serializable {
     private Cartridge cartridge = Cartridge.getEmpty();
     private transient Entity stand;
     private final String name;
-    private final transient EntityType<?> type;
+    private final transient EntityTypes<?> type;
 
     public ArtGunStand(float maxCharge, float spread, String name) {
         this.maxCharge = maxCharge;
         this.spread = spread;
         this.name = name;
-        this.type = EntityType.ZOMBIE;
+        this.type = EntityTypes.ZOMBIE;
+    }
+    public ArtGunStand(float maxCharge, float spread, String name, EntityTypes<?> type) {
+        this.maxCharge = maxCharge;
+        this.spread = spread;
+        this.name = name;
+        this.type = type;
     }
 
     public ArtGunStand(Entity entity) throws NullPointerException{
@@ -46,34 +50,44 @@ public class ArtGunStand implements Serializable {
         this.spread = container.get(ArtGunStand.plugin.getSpreadKey(), PersistentDataType.FLOAT);
         this.maxCharge = container.get(ArtGunStand.plugin.getMaxChargeKey(), PersistentDataType.FLOAT);
         this.cartridge = container.get(ArtGunStand.plugin.getProjectileKey(), Cartridge.getEmpty());
-        this.name = PlainTextComponentSerializer.plainText().serialize(stand.customName());
-        this.type = ((CraftEntity)entity).getHandle().getType();
+        this.name = stand.getCustomName();
+        this.type = ((CraftEntity)entity).getHandle().getEntityType();
 
     }
 
     public static boolean check(Entity entity){
+        if(entity == null) return false;
         PersistentDataContainer container = entity.getPersistentDataContainer();
-        return container.has(plugin.getSpreadKey()) && container.has(plugin.getProjectileKey()) &&
-                container.has(plugin.getMaxChargeKey());
+        return container.has(plugin.getSpreadKey(), PersistentDataType.FLOAT) &&
+                container.has(plugin.getProjectileKey(), Cartridge.getEmpty()) &&
+                container.has(plugin.getMaxChargeKey(), PersistentDataType.FLOAT);
     }
 
     public Entity create(Location loc, String type){
-        var a = new NMSEnity(loc, EntityType.byString("minecraft:" + type).orElseThrow());
+
+        NMSEnity a = null;//без этой строчки оно работать не хочет
+        try {
+            a = new NMSEnity(loc, EntityTypes.a("minecraft:" + new StringBuilder(type).substring(17)).orElseThrow());
+        } catch (Exception e) {
+            throw new NullPointerException("тип указан неверно");
+        }
         stand = a.getBukkitEntity();
-        ((CraftWorld)loc.getWorld()).getHandle().addFreshEntity(a, CreatureSpawnEvent.SpawnReason.CUSTOM);
+        ((CraftWorld)loc.getWorld()).getHandle().addEntity(a, CreatureSpawnEvent.SpawnReason.CUSTOM);
         PersistentDataContainer container = stand.getPersistentDataContainer();
         container.set(plugin.getSpreadKey(), PersistentDataType.FLOAT, spread);
         container.set(plugin.getMaxChargeKey(), PersistentDataType.FLOAT, maxCharge);
         container.set(plugin.getProjectileKey(), Cartridge.getEmpty(), cartridge);
         stand.setCustomNameVisible(true);
-        stand.customName(Component.text(name));
+        stand.setCustomName(name);
         return this.stand;
     }
 
-     
+
+    //todo переписать без type
     public Entity create(Location loc) {
-        return create(loc, type.id);
+        return create(loc, type.f());
     }
+
 
      
     public boolean isExist(){
@@ -116,12 +130,13 @@ public class ArtGunStand implements Serializable {
     }
 
      
-    public EntityType<?> getType() {
+    public EntityTypes<?> getType() {
         return type;
     }
 
     public void blowUp(){
-        getEntity().getLocation().createExplosion(getCartridge().getCharge());
+        getEntity().getLocation().getWorld().createExplosion(getEntity().getLocation(),
+                getCartridge().getCharge());
     }
      
     public Cartridge getCartridge() {
@@ -132,7 +147,7 @@ public class ArtGunStand implements Serializable {
         if(cartridge1.getPower()==0 && cartridge1.getWeight() == 0 )
             this.cartridge.setCharge(cartridge1.getCharge());
         else if(!cartridge.equals(Cartridge.getEmpty())) {
-            stand.getWorld().dropItem(stand.getLocation(), Cartridge.createItem(cartridge));
+            stand.getWorld().dropItem(stand.getLocation(), cartridge.createItem());
             this.cartridge = cartridge1;
         }else
             this.cartridge = cartridge1;
@@ -150,7 +165,7 @@ public class ArtGunStand implements Serializable {
             arr.setDamage(getCartridge().getPower());
             arr.setColor(Color.RED);
             arr.setGlowing(true);
-            arr.customName(Component.text("artilerija"));
+            arr.setCustomName("artilerija");
             arr.getPersistentDataContainer().set(Artilerija.getInstance().getProjectileKey(), Cartridge.getEmpty(), getCartridge());
             setCartridge(Cartridge.getEmpty());
             loc.getWorld().playSound(loc, Sound.ENTITY_GENERIC_EXPLODE, 10, 1.25f);

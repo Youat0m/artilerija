@@ -9,7 +9,7 @@ import java.io.Serializable;
 public record SerializedGun(ArtGunStand stand, String world, double x, double y, double z, String type) implements Serializable {
 
     public SerializedGun(ArtGunStand artGunStand){
-        this(artGunStand, artGunStand.getEntity().getLocation().getWorld().getName(), artGunStand.getEntity().getLocation().getX(), artGunStand.getEntity().getLocation().getY(), artGunStand.getEntity().getLocation().getZ(), artGunStand.getType().id);
+        this(artGunStand, artGunStand.getEntity().getLocation().getWorld().getName(), artGunStand.getEntity().getLocation().getX(), artGunStand.getEntity().getLocation().getY(), artGunStand.getEntity().getLocation().getZ(), artGunStand.getType().f());
     }
 
     public void create(){

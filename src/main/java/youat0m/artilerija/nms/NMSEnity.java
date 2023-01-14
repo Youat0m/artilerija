@@ -1,27 +1,21 @@
 package youat0m.artilerija.nms;
 
-
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.server.v1_16_R3.EntityArmorStand;
 import org.bukkit.Location;
-import org.bukkit.craftbukkit.v1_18_R2.CraftWorld;
+import org.bukkit.craftbukkit.v1_16_R3.CraftWorld;
+import net.minecraft.server.v1_16_R3.EntityTypes;
 
-public class NMSEnity extends ArmorStand {
+public class NMSEnity extends EntityArmorStand {
 
-    private EntityType<?> type;
+    private EntityTypes<?> type;
 
-    public NMSEnity(Location loc, EntityType<?> type) {
+    public NMSEnity(Location loc, EntityTypes<?> type) {
         super(((CraftWorld)loc.getWorld()).getHandle(), loc.getX(), loc.getY(), loc.getZ());
         this.type = type;
     }
 
     @Override
-    public EntityType<?> getType() {
+    public EntityTypes<?> getEntityType() {
         return type;
-    }
-
-    @Override
-    public boolean isCollidable(boolean ignoreClimbing) {
-        return false;
     }
 }

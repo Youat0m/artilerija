@@ -12,7 +12,10 @@ public class SummonManager implements CommandExecutor {
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if(sender instanceof Player p){
             ArtGunStand gun = new ArtGunStand(Float.parseFloat(args[0]), Float.parseFloat(args[1]), args[2]);
-            gun.create(p.getLocation());
+            if(args.length > 3)
+                gun.create(p.getLocation(), args[3]);
+            else
+                gun.create(p.getLocation());
             return true;
         }
         return false;

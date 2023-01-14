@@ -58,21 +58,21 @@ public final class Artilerija extends JavaPlugin {
             getCommand("reloadGun").setExecutor(new ReloadExecutor());
             getCommand("pointGun").setExecutor(new PointExecutor());
         }
-        if(getConfig().getBoolean("dummyPlugin.crafts")){
-            registerCrafts();
-        }
+//        if(getConfig().getBoolean("dummyPlugin.crafts")){
+//            registerCrafts();
+//        }
     }
 
-    private void registerCrafts() {
-        ShapedRecipe cartridgeResipe = new ShapedRecipe(new NamespacedKey(this, "cartridge"),
-                Cartridge.createItem(5, 5, 15));
-        cartridgeResipe.shape(" 0 ", "ipi", "ppp");
-        cartridgeResipe.setIngredient('p', Material.GUNPOWDER);
-        cartridgeResipe.setIngredient('0', Material.TNT);
-        cartridgeResipe.setIngredient('i', Material.IRON_INGOT);
-
-        Bukkit.addRecipe(cartridgeResipe);
-    }
+//    private void registerCrafts() {
+//        ShapedRecipe cartridgeResipe = new ShapedRecipe(new NamespacedKey(this, "cartridge"),
+//                Cartridge.createItem(5, 5, 15));
+//        cartridgeResipe.shape(" 0 ", "ipi", "ppp");
+//        cartridgeResipe.setIngredient('p', Material.GUNPOWDER);
+//        cartridgeResipe.setIngredient('0', Material.TNT);
+//        cartridgeResipe.setIngredient('i', Material.IRON_INGOT);
+//
+//        Bukkit.addRecipe(cartridgeResipe);
+//    }
 
     @Override
     public void onDisable() {
