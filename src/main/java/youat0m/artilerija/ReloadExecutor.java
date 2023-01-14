@@ -11,13 +11,17 @@ import youat0m.artilerija.Object.Cartridge;
 public class ReloadExecutor implements CommandExecutor {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
-        if(sender instanceof Player p && p.getTargetEntity(3) != null &&
-                ArtGunStand.check(p.getTargetEntity(3))){
-            Cartridge.getProjectileFromItem(p.getInventory().getItemInMainHand()).ifPresent((Cartridge c) -> {
-                new ArtGunStand(p.getTargetEntity(3)).reload(c);
-                p.getInventory().getItemInMainHand().setAmount(p.getInventory().getItemInMainHand().getAmount() - 1);
-            });
-        }else return false;
-        return true;
+        if (sender instanceof Player p) {
+            if(p.getTargetEntity(3) != null && ArtGunStand.check(p.getTargetEntity(3))){
+                Cartridge.getProjectileFromItem(p.getInventory().getItemInMainHand()).ifPresent((Cartridge c) -> {
+                    new ArtGunStand(p.getTargetEntity(3)).reload(c);
+                    p.getInventory().getItemInMainHand().setAmount(p.getInventory().getItemInMainHand().getAmount() - 1);
+                });
+                return true;
+            }else
+                sender.sendMessage("вы должны смотреть на установку");
+        } else
+            sender.sendMessage("команду может использовать только игрок");
+        return false;
     }
 }

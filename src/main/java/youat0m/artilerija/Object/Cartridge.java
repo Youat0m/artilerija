@@ -19,13 +19,15 @@ import java.util.Optional;
 public class Cartridge implements ICartridge {
 
     public Cartridge(float weight, float power, float charge) {
+        if (weight == 0)
+            throw new IllegalArgumentException("вес не может быть нулём");
         this.weight = weight;
         this.power = power;
         this.charge = charge;
     }
 
     public Cartridge(){
-        this.weight = 0;
+        this.weight = 1;
         this.power = 0;
         this.charge = 0;
     }

@@ -12,12 +12,34 @@ public class CreateProjectile implements CommandExecutor {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if(sender instanceof Player p){
-            if(args.length > 3 && args[3].equals("HEI")){
-                p.getInventory().addItem(new HEICartidge(Float.parseFloat(args[0]), Float.parseFloat(args[1]), Float.parseFloat(args[2])).createItem());
-                return true;
-            }
-            p.getInventory().addItem(new Cartridge(Float.parseFloat(args[0]), Float.parseFloat(args[1]), Float.parseFloat(args[2])).createItem());
-            return true;
+
+            if (args.length >= 3) {
+                try {
+                    if(args.length > 3) {
+                        switch (args[4]) {
+                            case "hei":
+                            case "HEI":
+                                p.getInventory().addItem(new HEICartidge(Float.parseFloat(args[0]),
+                                        Float.parseFloat(args[1]), Float.parseFloat(args[2])).createItem());
+                                return true;
+                        }
+                    }
+                    p.getInventory().addItem(new Cartridge(Float.parseFloat(args[0]),
+                            Float.parseFloat(args[1]), Float.parseFloat(args[2])).createItem());
+                    return true;
+                } catch (NumberFormatException e) {
+                    p.sendMessage("числа указаны не верно");
+                    p.sendMessage(e.getMessage());
+                } catch (IllegalArgumentException e){
+                    if(e.getMessage().equals("вес не может быть нулём"))
+                        sender.sendMessage(e.getMessage());
+                    else
+                        e.printStackTrace();
+                }
+            }else
+                sender.sendMessage("не верное количество аргументов");
+        }else {
+            sender.sendMessage("команду могут использовать только игроки");
         }
         return false;
     }

@@ -13,7 +13,13 @@ public class SummonManager implements CommandExecutor {
         if(sender instanceof Player p){
             ArtGunStand gun = new ArtGunStand(Float.parseFloat(args[0]), Float.parseFloat(args[1]), args[2]);
             if(args.length > 3)
-                gun.create(p.getLocation(), args[3]);
+
+                try {
+                    gun.create(p.getLocation(), "11111111111111111" + args[3]);
+                } catch (NullPointerException e) {
+                    sender.sendMessage("тип указан не верно");
+                    return false;
+                }
             else
                 gun.create(p.getLocation());
             return true;

@@ -10,16 +10,22 @@ import youat0m.artilerija.Object.ArtGunStand;
 public class PointExecutor implements CommandExecutor {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
-        if(args.length >= 2 && sender instanceof Player p && p.getTargetEntity(3) != null &&
-                ArtGunStand.check(p.getTargetEntity(3))){
-            ArtGunStand gun = new ArtGunStand(p.getTargetEntity(3));
-            try {
-                gun.point(Float.parseFloat(args[0]), Float.parseFloat(args[1]));
-            }catch (NumberFormatException e){
-                p.sendMessage("числа указаны не верно");
-                p.sendMessage(e.getMessage());
-            }
-        }
+        if (sender instanceof Player p) {
+            if (args.length > 1) {
+                if(p.getTargetEntity(3) != null && ArtGunStand.check(p.getTargetEntity(3))){
+                    ArtGunStand gun = new ArtGunStand(p.getTargetEntity(3));
+                    try {
+                        gun.point(Float.parseFloat(args[0]), Float.parseFloat(args[1]));
+                    }catch (NumberFormatException e){
+                        p.sendMessage("числа указаны не верно");
+                        p.sendMessage(e.getMessage());
+                    }
+                }else
+                    sender.sendMessage("вы должны смотреть на установку");
+            } else
+                sender.sendMessage("неверное количество аргументов");
+        } else
+            sender.sendMessage("команду может использовать только игрок");
         return false;
     }
 }
