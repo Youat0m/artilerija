@@ -1,9 +1,14 @@
 package youat0m.artilerija.nms;
 
-import net.minecraft.server.v1_16_R3.EntityArmorStand;
-import net.minecraft.server.v1_16_R3.EntityTypes;
+import net.minecraft.server.v1_16_R3.*;
 import org.bukkit.Location;
 import org.bukkit.craftbukkit.v1_16_R3.CraftWorld;
+import org.bukkit.craftbukkit.v1_16_R3.entity.CraftPlayer;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+import youat0m.artilerija.Object.Cartridge;
+import youat0m.artilerija.ReloadExecutor;
+import youat0m.artilerija.ShootExecutor;
 
 public class NMSEnity extends EntityArmorStand {
 
@@ -19,4 +24,17 @@ public class NMSEnity extends EntityArmorStand {
         return type;
     }
 
+    @Override
+    public EnumInteractionResult a(EntityHuman entityhuman, Vec3D vec3d, EnumHand enumhand)
+    {
+        Player p = ((Player) CraftPlayer.getEntity(entityhuman.getWorld().getServer(), entityhuman));
+        ItemStack stack = p.getInventory().getItemInMainHand();
+        if(Cartridge.getProjectileFromItem(stack).isPresent()){
+            ReloadExecutor.reload(p);
+            return EnumInteractionResult.SUCCESS;
+        }else{
+            ShootExecutor.shoot(p);
+        }
+        return EnumInteractionResult.FAIL;//в теории это мало что делает
+    }
 }

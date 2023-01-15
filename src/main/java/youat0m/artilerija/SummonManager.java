@@ -11,19 +11,24 @@ public class SummonManager implements CommandExecutor {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if(sender instanceof Player p){
-            ArtGunStand gun = new ArtGunStand(Float.parseFloat(args[0]), Float.parseFloat(args[1]), args[2]);
-            if(args.length > 3)
-
-                try {
-                    gun.create(p.getLocation(), "11111111111111111" + args[3]);
-                } catch (NullPointerException e) {
-                    sender.sendMessage("тип указан не верно");
-                    return false;
+            if (args.length > 3) {
+                ArtGunStand gun = new ArtGunStand(Float.parseFloat(args[0]),
+                        Float.parseFloat(args[1]), args[2], Short.parseShort(args[3]));
+                if(args.length > 4) {
+                    try {
+                        gun.create(p.getLocation(), "11111111111111111" + args[4]);
+                    } catch (NullPointerException e) {
+                        sender.sendMessage("тип указан не верно");
+                        return false;
+                    }
                 }
-            else
-                gun.create(p.getLocation());
-            return true;
-        }
+                else
+                    gun.create(p.getLocation());
+                return true;
+            } else
+                sender.sendMessage("неверное количество аргументов");
+        }else
+            sender.sendMessage("команду может использовать только игрок");
         return false;
     }
 }

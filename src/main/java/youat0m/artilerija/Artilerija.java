@@ -1,12 +1,9 @@
 package youat0m.artilerija;
 
 import org.bukkit.Bukkit;
-import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
-import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.plugin.java.JavaPlugin;
 import youat0m.artilerija.Object.ArtGunStand;
-import youat0m.artilerija.Object.Cartridge;
 import youat0m.artilerija.Utils.SerializedGun;
 
 import java.io.*;
@@ -26,6 +23,7 @@ public final class Artilerija extends JavaPlugin {
     private final NamespacedKey maxChargeKey = new NamespacedKey(this, "maxCharge");
     private final NamespacedKey chargeKey = new NamespacedKey(this, "charge");
     private final NamespacedKey projectileKey = new NamespacedKey(this, "projectile");
+    private final NamespacedKey cooldownKey = new NamespacedKey(this, "cooldown");
 
 
     @Override
@@ -135,5 +133,9 @@ public final class Artilerija extends JavaPlugin {
 
     public NamespacedKey getWeightKey() {
         return weightKey;
+    }
+
+    public NamespacedKey getCooldownKey() {
+        return cooldownKey;
     }
 }

@@ -12,12 +12,15 @@ public class ShootExecutor implements CommandExecutor {
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if(sender instanceof Player p){
             if(p.getTargetEntity(3) != null && ArtGunStand.check(p.getTargetEntity(3))){
-                if(new ArtGunStand(p.getTargetEntity(3)).shoot())
-                    p.sendMessage("нет заряда");
+                shoot(p);
             }else
                 p.sendMessage("вы должны смотреть на установку");
         }else
             sender.sendMessage("команду может использовать только игрок");
         return false;
+    }
+    public static void shoot(Player p){
+        if(new ArtGunStand(p.getTargetEntity(3)).shoot())
+            p.sendMessage("нет заряда");
     }
 }

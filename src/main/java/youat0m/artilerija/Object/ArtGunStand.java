@@ -1,10 +1,7 @@
 package youat0m.artilerija.Object;
 
 import net.minecraft.server.v1_16_R3.EntityTypes;
-import org.bukkit.Color;
-import org.bukkit.Location;
-import org.bukkit.Particle;
-import org.bukkit.Sound;
+import org.bukkit.*;
 import org.bukkit.craftbukkit.v1_16_R3.CraftWorld;
 import org.bukkit.craftbukkit.v1_16_R3.entity.CraftEntity;
 import org.bukkit.entity.Arrow;
@@ -29,17 +26,21 @@ public class ArtGunStand implements Serializable {
     private transient Entity stand;
     private final String name;
     private final transient EntityTypes<?> type;
+    private boolean isLoading;
+    private final short cooldown;
 
-    public ArtGunStand(float maxCharge, float spread, String name) {
+    public ArtGunStand(float maxCharge, float spread, String name, short cooldown) {
         this.maxCharge = maxCharge;
         this.spread = spread;
         this.name = name;
+        this.cooldown = cooldown;
         this.type = EntityTypes.ZOMBIE;
     }
-    public ArtGunStand(float maxCharge, float spread, String name, EntityTypes<?> type) {
+    public ArtGunStand(float maxCharge, float spread, String name, EntityTypes<?> type, short cooldown) {
         this.maxCharge = maxCharge;
         this.spread = spread;
         this.name = name;
+        this.cooldown = cooldown;
         this.type = type;
     }
 
@@ -51,6 +52,7 @@ public class ArtGunStand implements Serializable {
         this.maxCharge = container.get(ArtGunStand.plugin.getMaxChargeKey(), PersistentDataType.FLOAT);
         this.cartridge = container.get(ArtGunStand.plugin.getProjectileKey(), Cartridge.getEmpty());
         this.name = stand.getCustomName();
+        this.cooldown = container.get(ArtGunStand.plugin.getCooldownKey(), PersistentDataType.SHORT);
         this.type = ((CraftEntity)entity).getHandle().getEntityType();
 
     }
@@ -60,7 +62,8 @@ public class ArtGunStand implements Serializable {
         PersistentDataContainer container = entity.getPersistentDataContainer();
         return container.has(plugin.getSpreadKey(), PersistentDataType.FLOAT) &&
                 container.has(plugin.getProjectileKey(), Cartridge.getEmpty()) &&
-                container.has(plugin.getMaxChargeKey(), PersistentDataType.FLOAT);
+                container.has(plugin.getMaxChargeKey(), PersistentDataType.FLOAT) &&
+                container.has(plugin.getCooldownKey(), PersistentDataType.SHORT);
     }
 
     public Entity create(Location loc, String type){
@@ -77,6 +80,7 @@ public class ArtGunStand implements Serializable {
         container.set(plugin.getSpreadKey(), PersistentDataType.FLOAT, spread);
         container.set(plugin.getMaxChargeKey(), PersistentDataType.FLOAT, maxCharge);
         container.set(plugin.getProjectileKey(), Cartridge.getEmpty(), cartridge);
+        container.set(plugin.getCooldownKey(), PersistentDataType.SHORT, cooldown);
         stand.setCustomNameVisible(true);
         stand.setCustomName(name);
         return this.stand;
@@ -144,15 +148,28 @@ public class ArtGunStand implements Serializable {
     }
 
     public void reload(Cartridge cartridge1){
+        if(!isLoading){
+            if(cooldown != 0){
+                Bukkit.getScheduler().runTaskLater(plugin, () -> reloadGun(cartridge1), cooldown);
+            }else
+                reloadGun(cartridge1);
+        }
+    }
+
+    private void reloadGun(Cartridge cartridge1){
         if(cartridge1.getPower()==0 && cartridge1.getWeight() == 0 )
             this.cartridge.setCharge(cartridge1.getCharge());
         else if(!cartridge.equals(Cartridge.getEmpty())) {
             stand.getWorld().dropItem(stand.getLocation(), cartridge.createItem());
             this.cartridge = cartridge1;
-        }else
+        }else {
             this.cartridge = cartridge1;
-        if (isExist())
+        }
+        if (isExist()) {
             stand.getPersistentDataContainer().set(plugin.getProjectileKey(), Cartridge.getEmpty(), cartridge);
+            stand.getLocation().getWorld().playSound(stand.getLocation(), Sound.BLOCK_ANVIL_PLACE, 10, 1);
+        }
+
     }
 
      public Boolean shoot(){

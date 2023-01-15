@@ -13,10 +13,7 @@ public class ReloadExecutor implements CommandExecutor {
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if (sender instanceof Player p) {
             if(p.getTargetEntity(3) != null && ArtGunStand.check(p.getTargetEntity(3))){
-                Cartridge.getProjectileFromItem(p.getInventory().getItemInMainHand()).ifPresent((Cartridge c) -> {
-                    new ArtGunStand(p.getTargetEntity(3)).reload(c);
-                    p.getInventory().getItemInMainHand().setAmount(p.getInventory().getItemInMainHand().getAmount() - 1);
-                });
+                reload(p);
                 return true;
             }else
                 sender.sendMessage("вы должны смотреть на установку");
@@ -24,4 +21,12 @@ public class ReloadExecutor implements CommandExecutor {
             sender.sendMessage("команду может использовать только игрок");
         return false;
     }
+
+    public static void reload(Player p){
+        Cartridge.getProjectileFromItem(p.getInventory().getItemInMainHand()).ifPresent((Cartridge c) -> {
+            new ArtGunStand(p.getTargetEntity(3)).reload(c);
+            p.getInventory().getItemInMainHand().setAmount(p.getInventory().getItemInMainHand().getAmount() - 1);
+        });
+    }
+
 }
