@@ -11,11 +11,12 @@ import org.bukkit.event.entity.CreatureSpawnEvent;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import youat0m.artilerija.Artilerija;
+import youat0m.artilerija.Utils.SerializedGun;
 import youat0m.artilerija.nms.NMSEnity;
 
 import java.io.Serializable;
 
-public class ArtGunStand implements Serializable {
+public class ArtGunStand implements Serializable{
 
     //todo переписать под персистент дата контайнер
     private final static Artilerija plugin = Artilerija.getInstance();
@@ -26,7 +27,7 @@ public class ArtGunStand implements Serializable {
     private transient Entity stand;
     private final String name;
     private final transient EntityTypes<?> type;
-    private transient boolean isLoading;
+    private boolean isLoading;
     private final short cooldown;
 
     public ArtGunStand(float maxCharge, float spread, String name, short cooldown) {
@@ -48,14 +49,14 @@ public class ArtGunStand implements Serializable {
         if(!check(entity)) throw new NullPointerException();
         PersistentDataContainer container = entity.getPersistentDataContainer();
         this.stand = entity;
-        this.spread = container.get(ArtGunStand.plugin.getSpreadKey(), PersistentDataType.FLOAT);
-        this.maxCharge = container.get(ArtGunStand.plugin.getMaxChargeKey(), PersistentDataType.FLOAT);
-        this.cartridge = container.get(ArtGunStand.plugin.getProjectileKey(), Cartridge.getEmpty());
+        ArtGunStand gunStand = container.get(plugin.getArtKey(), SerializedGun.serializedGun);
+        this.spread = gunStand.spread;
+        this.maxCharge = gunStand.maxCharge;
+        this.cartridge = gunStand.cartridge;
         this.name = stand.getCustomName();
         this.cooldown = container.get(ArtGunStand.plugin.getCooldownKey(), PersistentDataType.SHORT);
         this.isLoading = container.get(plugin.getFlagKey(), PersistentDataType.BYTE) != 0;
         this.type = ((CraftEntity)entity).getHandle().getEntityType();
-
     }
 
     public static boolean check(Entity entity){

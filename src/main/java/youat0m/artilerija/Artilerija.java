@@ -22,6 +22,7 @@ public final class Artilerija extends JavaPlugin {
     private final NamespacedKey projectileKey = new NamespacedKey(this, "projectile");
     private final NamespacedKey cooldownKey = new NamespacedKey(this, "cooldown");
     private final NamespacedKey flagKey = new NamespacedKey(this, "isLoading");
+    private final NamespacedKey artKey = new NamespacedKey(this, "gunStand");
 
 
     @Override
@@ -127,5 +128,9 @@ public final class Artilerija extends JavaPlugin {
 
     public NamespacedKey getFlagKey() {
         return flagKey;
+    }
+
+    public NamespacedKey getArtKey() {
+        return artKey;
     }
 }
