@@ -9,7 +9,6 @@ import org.bukkit.inventory.ItemStack;
 import youat0m.artilerija.Object.ArtGunStand;
 import youat0m.artilerija.Object.Cartridge;
 import youat0m.artilerija.ReloadExecutor;
-import youat0m.artilerija.ShootExecutor;
 
 public class NMSEnity extends EntityArmorStand {
 
@@ -35,7 +34,7 @@ public class NMSEnity extends EntityArmorStand {
             ReloadExecutor.reload(p, new ArtGunStand(this.getBukkitEntity()));
             return EnumInteractionResult.SUCCESS;
         }else{
-            ShootExecutor.shoot(p, new ArtGunStand(this.getBukkitEntity()));
+            new ArtGunStand(this.getBukkitEntity()).shoot();
         }
         return EnumInteractionResult.FAIL;//в теории это мало что делает
     }

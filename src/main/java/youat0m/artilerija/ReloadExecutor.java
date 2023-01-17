@@ -26,8 +26,8 @@ public class ReloadExecutor implements CommandExecutor {
 
     public static void reload(Player p, ArtGunStand stand){
         Cartridge.getProjectileFromItem(p.getInventory().getItemInMainHand()).ifPresent((Cartridge c) -> {
-            stand.reload(c);
-            p.getInventory().getItemInMainHand().setAmount(p.getInventory().getItemInMainHand().getAmount() - 1);
+            stand.reload(c, p);
+
         });
     }
 

@@ -7,6 +7,7 @@ import org.bukkit.craftbukkit.v1_16_R3.entity.CraftEntity;
 import org.bukkit.entity.Arrow;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Player;
 import org.bukkit.event.entity.CreatureSpawnEvent;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
@@ -150,7 +151,7 @@ public class ArtGunStand implements Serializable {
         return cartridge;
     }
 
-    public void reload(Cartridge cartridge1){
+    public void reload(Cartridge cartridge1, Player p){
         if(!isLoading){
             if(cooldown != 0){
                 isLoading = true;
@@ -159,6 +160,7 @@ public class ArtGunStand implements Serializable {
                 Bukkit.getScheduler().runTaskLater(plugin, () -> reloadGun(cartridge1), cooldown);
             }else
                 reloadGun(cartridge1);
+            p.getInventory().getItemInMainHand().setAmount(p.getInventory().getItemInMainHand().getAmount() - 1);
         }
     }
 
@@ -174,15 +176,15 @@ public class ArtGunStand implements Serializable {
         if (isExist()) {
             stand.getPersistentDataContainer().set(plugin.getProjectileKey(), Cartridge.getEmpty(), cartridge);
             stand.getLocation().getWorld().playSound(stand.getLocation(), Sound.BLOCK_ANVIL_PLACE, 10, 1);
-            if(isExist()) stand.getPersistentDataContainer().set(plugin.getFlagKey(), PersistentDataType.BYTE,
-                    (byte)1);
+            stand.getPersistentDataContainer().set(plugin.getFlagKey(), PersistentDataType.BYTE,
+                    (byte)0);
         }
         isLoading = false;
 
     }
 
      public Boolean shoot(){
-        if(getCartridge() != null && getCartridge().getPower() > 0){
+        if(getCartridge() != null && getCartridge().getPower() > 0 && (!isLoading)){
             if(getCartridge().getCharge() >= getMaxCharge()) blowUp();
             float speed = getCartridge().getCharge() / getCartridge().getWeight();
             Location loc = ((LivingEntity) getEntity()).getEyeLocation();

@@ -7,10 +7,10 @@ commands:
   shoot:
     usage: /shoot
   summonArt:
-    usage: /summotart <максимальный заряд> <разброс)
+    usage: /summonart <максимальный заряд> <разброс) <имя> <время перезарядки>
   createProjectile:
-    usage: /createammo <Weight> <Power>
+    usage: /createammo <Weight> <Power> [type]{HEI}
   reloadGun:
-    usage: /reloadGun [point]
+    usage: /reloadGun
   pointGun:
     usage: /point [pitch] [yaw]
