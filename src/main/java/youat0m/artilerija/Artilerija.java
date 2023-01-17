@@ -18,12 +18,10 @@ public final class Artilerija extends JavaPlugin {
     }
 
     private final NamespacedKey spreadKey = new NamespacedKey(this, "spread");
-    private final NamespacedKey powerKey = new NamespacedKey(this, "power");
-    private final NamespacedKey weightKey = new NamespacedKey(this, "weight");
     private final NamespacedKey maxChargeKey = new NamespacedKey(this, "maxCharge");
-    private final NamespacedKey chargeKey = new NamespacedKey(this, "charge");
     private final NamespacedKey projectileKey = new NamespacedKey(this, "projectile");
     private final NamespacedKey cooldownKey = new NamespacedKey(this, "cooldown");
+    private final NamespacedKey flagKey = new NamespacedKey(this, "isLoading");
 
 
     @Override
@@ -111,10 +109,6 @@ public final class Artilerija extends JavaPlugin {
         return instanse;
     }
 
-    public NamespacedKey getChargeKey() {
-        return chargeKey;
-    }
-
     public NamespacedKey getMaxChargeKey() {
         return maxChargeKey;
     }
@@ -123,19 +117,15 @@ public final class Artilerija extends JavaPlugin {
         return spreadKey;
     }
 
-    public NamespacedKey getPowerKey() {
-        return powerKey;
-    }
-
     public NamespacedKey getProjectileKey() {
         return projectileKey;
     }
 
-    public NamespacedKey getWeightKey() {
-        return weightKey;
-    }
-
     public NamespacedKey getCooldownKey() {
         return cooldownKey;
+    }
+
+    public NamespacedKey getFlagKey() {
+        return flagKey;
     }
 }

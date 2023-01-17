@@ -57,7 +57,7 @@ public class Cartridge implements ICartridge {
     }
 
     public static Optional<Cartridge> getProjectileFromItem(ItemStack stack){
-        if(stack.getItemMeta().getPersistentDataContainer().has(plugn.getProjectileKey(), Cartridge.getEmpty())){
+        if(stack.getItemMeta() != null && stack.getItemMeta().getPersistentDataContainer().has(plugn.getProjectileKey(), Cartridge.getEmpty())){
             return Optional.of(stack.getItemMeta().getPersistentDataContainer().get(plugn.getProjectileKey(), Cartridge.getEmpty()));
         }else
             return Optional.empty();

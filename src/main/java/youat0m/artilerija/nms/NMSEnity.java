@@ -6,6 +6,7 @@ import org.bukkit.craftbukkit.v1_16_R3.CraftWorld;
 import org.bukkit.craftbukkit.v1_16_R3.entity.CraftPlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import youat0m.artilerija.Object.ArtGunStand;
 import youat0m.artilerija.Object.Cartridge;
 import youat0m.artilerija.ReloadExecutor;
 import youat0m.artilerija.ShootExecutor;
@@ -15,6 +16,7 @@ public class NMSEnity extends EntityArmorStand {
     private final EntityTypes<?> type;
 
     public NMSEnity(Location loc, EntityTypes<?> type) {
+
         super(((CraftWorld)loc.getWorld()).getHandle(), loc.getX(), loc.getY(), loc.getZ());
         this.type = type;
     }
@@ -30,10 +32,10 @@ public class NMSEnity extends EntityArmorStand {
         Player p = ((Player) CraftPlayer.getEntity(entityhuman.getWorld().getServer(), entityhuman));
         ItemStack stack = p.getInventory().getItemInMainHand();
         if(Cartridge.getProjectileFromItem(stack).isPresent()){
-            ReloadExecutor.reload(p);
+            ReloadExecutor.reload(p, new ArtGunStand(this.getBukkitEntity()));
             return EnumInteractionResult.SUCCESS;
         }else{
-            ShootExecutor.shoot(p);
+            ShootExecutor.shoot(p, new ArtGunStand(this.getBukkitEntity()));
         }
         return EnumInteractionResult.FAIL;//в теории это мало что делает
     }
