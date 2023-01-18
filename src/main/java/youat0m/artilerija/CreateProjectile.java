@@ -7,6 +7,7 @@ import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import youat0m.artilerija.Object.Cartridge;
 import youat0m.artilerija.Object.HEICartidge;
+import youat0m.artilerija.Object.IncendiaryCartridge;
 
 public class CreateProjectile implements CommandExecutor {
     @Override
@@ -22,6 +23,9 @@ public class CreateProjectile implements CommandExecutor {
                                 p.getInventory().addItem(new HEICartidge(Float.parseFloat(args[0]),
                                         Float.parseFloat(args[1]), Float.parseFloat(args[2])).createItem());
                                 return true;
+                            case "In":
+                                p.getInventory().addItem(new IncendiaryCartridge(Float.parseFloat(args[0]),
+                                        Float.parseFloat(args[1]), Float.parseFloat(args[2])).createItem());
                         }
                     }
                     p.getInventory().addItem(new Cartridge(Float.parseFloat(args[0]),

@@ -1,9 +1,12 @@
 package youat0m.artilerija.Object;
 
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Damageable;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Projectile;
+import org.bukkit.inventory.ItemStack;
 
 public class HEICartidge extends Cartridge implements ICartridge{
 
@@ -15,6 +18,11 @@ public class HEICartidge extends Cartridge implements ICartridge{
     public void explode(Projectile projectile, Entity target) {
         if(target instanceof Damageable d) d.damage(getWeight()*5);
         explode(projectile, target.getLocation().getBlock());
+    }
+
+    @Override
+    public ItemStack createItem() {
+        return _createItem(Component.text("ОФ снаряд").color(NamedTextColor.AQUA), 4815);
     }
 
     @Override

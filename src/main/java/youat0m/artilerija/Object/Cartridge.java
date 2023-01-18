@@ -15,7 +15,6 @@ import youat0m.artilerija.Artilerija;
 
 import java.util.Optional;
 
-//todo переписать по интрефейс
 public class Cartridge implements ICartridge {
 
     public Cartridge(float weight, float power, float charge) {
@@ -32,7 +31,7 @@ public class Cartridge implements ICartridge {
         this.charge = 0;
     }
 
-    private static Artilerija plugn = Artilerija.getInstance();
+    private static final Artilerija plugn = Artilerija.getInstance();
     private float weight;
     private float power;
     private float charge;
@@ -45,10 +44,14 @@ public class Cartridge implements ICartridge {
 
 
     public ItemStack createItem(){
+        return _createItem(Component.text("снаряд"), 12498);
+    }
+
+    protected ItemStack _createItem(Component name, int customModelData){
         ItemStack projectile = new ItemStack(Material.POISONOUS_POTATO);
         ItemMeta meta = projectile.getItemMeta();
-        meta.setCustomModelData(715122);
-        meta.displayName(Component.text("снаряд").color(NamedTextColor.RED));
+        meta.setCustomModelData(customModelData);
+        meta.displayName(name);
         meta.lore(Component.empty().append(Component.text("Сила взрыва: " + power)).append(Component.text("Вес снаряда: " + weight)).append(Component.text("Заряд: "+ charge)).children());
         PersistentDataContainer container = meta.getPersistentDataContainer();
         container.set(plugn.getProjectileKey(), getEmpty(), this);
@@ -97,7 +100,7 @@ public class Cartridge implements ICartridge {
     }
 
     @Override
-    public void explode(Projectile projectile, Block target) {;
+    public void explode(Projectile projectile, Block target) {
         target.getLocation().createExplosion(this.getPower());
         projectile.remove();
     }
