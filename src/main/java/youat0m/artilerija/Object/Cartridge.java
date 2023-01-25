@@ -44,7 +44,7 @@ public class Cartridge implements ICartridge {
 
 
     public ItemStack createItem(){
-        return _createItem(Component.text("снаряд"), 12498);
+        return _createItem(Component.text("снаряд"), 33371501);
     }
 
     protected ItemStack _createItem(Component name, int customModelData){

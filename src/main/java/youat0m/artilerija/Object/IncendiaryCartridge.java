@@ -25,6 +25,6 @@ public class IncendiaryCartridge extends Cartridge{
 
     @Override
     public ItemStack createItem() {
-        return _createItem(Component.text("зажигательный снаряд").color(NamedTextColor.RED), 48791);
+        return _createItem(Component.text("зажигательный снаряд").color(NamedTextColor.RED), 33371503);
     }
 }
