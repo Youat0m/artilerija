@@ -7,9 +7,9 @@ commands:
   shoot:
     usage: /shoot
   summonArt:
-    usage: /summonart <максимальный заряд> <разброс) <имя> <время перезарядки>
+    usage: /summonart <максимальный заряд> <разброс) <имя> <время перезарядки> [тип сущности](husk, enderman и т.д)
   createProjectile:
-    usage: /createammo <Weight> <Power> [type]{HEI}
+    usage: /createammo <Weight> <Power> <charge> [type]{HEI, In}
   reloadGun:
     usage: /reloadGun
   pointGun:

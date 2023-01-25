@@ -17,15 +17,17 @@ public class CreateProjectile implements CommandExecutor {
             if (args.length >= 3) {
                 try {
                     if(args.length > 3) {
-                        switch (args[4]) {
-                            case "hei":
-                            case "HEI":
+                        switch (args[3]) {
+                            case "hei", "HEI" -> {
                                 p.getInventory().addItem(new HEICartidge(Float.parseFloat(args[0]),
                                         Float.parseFloat(args[1]), Float.parseFloat(args[2])).createItem());
                                 return true;
-                            case "In":
+                            }
+                            case "In" -> {
                                 p.getInventory().addItem(new IncendiaryCartridge(Float.parseFloat(args[0]),
                                         Float.parseFloat(args[1]), Float.parseFloat(args[2])).createItem());
+                                return true;
+                            }
                         }
                     }
                     p.getInventory().addItem(new Cartridge(Float.parseFloat(args[0]),

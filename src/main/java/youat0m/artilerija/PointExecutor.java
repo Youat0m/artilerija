@@ -16,6 +16,7 @@ public class PointExecutor implements CommandExecutor {
                     ArtGunStand gun = new ArtGunStand(p.getTargetEntity(3));
                     try {
                         gun.point(Float.parseFloat(args[0]), Float.parseFloat(args[1]));
+                        return true;
                     }catch (NumberFormatException e){
                         p.sendMessage("числа указаны не верно");
                         p.sendMessage(e.getMessage());

@@ -102,14 +102,12 @@ public class Cartridge implements ICartridge {
     @Override
     public void explode(Projectile projectile, Block target) {
         target.getLocation().createExplosion(this.getPower());
-        projectile.remove();
     }
 
     @Override
     public void explode(Projectile projectile, Entity target) {
         if(target instanceof Damageable d) d.damage(getWeight()*5);
         target.getLocation().createExplosion(this.getPower());
-        projectile.remove();
     }
 
     @Override

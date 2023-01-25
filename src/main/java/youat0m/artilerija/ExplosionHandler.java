@@ -18,6 +18,7 @@ public class ExplosionHandler implements Listener {
                 c.explode(e.getEntity(), e.getHitBlock());
             } else
                 c.explode(e.getEntity(), e.getHitEntity());
+            e.getEntity().remove();
         }
     }
 }
