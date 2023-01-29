@@ -2,8 +2,11 @@ package youat0m.artilerija.nms;
 
 import net.minecraft.server.v1_16_R3.*;
 import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.World;
 import org.bukkit.craftbukkit.v1_16_R3.CraftWorld;
 import org.bukkit.craftbukkit.v1_16_R3.entity.CraftPlayer;
+import org.bukkit.craftbukkit.v1_16_R3.event.CraftEventFactory;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import youat0m.artilerija.Object.ArtGunStand;
@@ -37,5 +40,22 @@ public class NMSEnity extends EntityArmorStand {
             new ArtGunStand(this.getBukkitEntity()).shoot();
         }
         return EnumInteractionResult.FAIL;//в теории это мало что делает
+    }
+
+    @Override
+    protected boolean cW() {
+        return false;
+    }
+
+    @Override
+    public boolean damageEntity(DamageSource damagesource, float f) {
+        if(f >= this.getHealth()) {
+            ((World) this.getWorld().getWorld()).dropItem(new Location((getWorld().getWorld()), locX(), locY(), locY()),
+                    new ItemStack(Material.IRON_BARS, 3));
+            killEntity();
+        }
+        else
+            this.setHealth(this.getHealth() - f);
+        return false;
     }
 }

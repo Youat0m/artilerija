@@ -6,7 +6,7 @@
 
     <groupId>YouAt0m</groupId>
     <artifactId>Artilerija</artifactId>
-    <version>1.0.3Beta-SNAPSHOT</version>
+    <version>1.0-SNAPSHOT</version>
     <packaging>jar</packaging>
 
     <name>Artelerija</name>
