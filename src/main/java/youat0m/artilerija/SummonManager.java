@@ -16,7 +16,7 @@ public class SummonManager implements CommandExecutor {
                         Float.parseFloat(args[1]), args[2], Short.parseShort(args[3]));
                 if(args.length > 4) {
                     try {
-                        gun.create(p.getLocation(), "11111111111111111" + args[4]);
+                        gun.create(p.getLocation(), args[4]);
                     } catch (NullPointerException e) {
                         sender.sendMessage("тип указан не верно");
                         return false;

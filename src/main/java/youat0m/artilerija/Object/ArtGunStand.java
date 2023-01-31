@@ -30,6 +30,13 @@ public class ArtGunStand implements Serializable {
     private transient boolean isLoading;
     private final short cooldown;
 
+    /**
+     *
+     * @param maxCharge - максимальный заряд, который может выдержать пушка
+     * @param spread - разброс (рекомендуется в пределах 0-8)
+     * @param name - имя пушки (пока что arta)
+     * @param cooldown - перезарядка в тиках
+     */
     public ArtGunStand(float maxCharge, float spread, String name, short cooldown) {
         this.maxCharge = maxCharge;
         this.spread = spread;
@@ -45,6 +52,11 @@ public class ArtGunStand implements Serializable {
         this.type = type;
     }
 
+    /**
+     *
+     * @param entity - сущность пушки
+     * @throws NullPointerException - если сущность не является пушкой
+     */
     public ArtGunStand(Entity entity) throws NullPointerException{
         if(!check(entity)) throw new NullPointerException();
         PersistentDataContainer container = entity.getPersistentDataContainer();
@@ -59,6 +71,11 @@ public class ArtGunStand implements Serializable {
 
     }
 
+    /**
+     * проверка сущности на причастность к пушкам
+     * @param entity - сущность для проверки
+     * @return - true если сущность являться пушкой
+     */
     public static boolean check(Entity entity){
         if(entity == null) return false;
         PersistentDataContainer container = entity.getPersistentDataContainer();
@@ -69,11 +86,17 @@ public class ArtGunStand implements Serializable {
                 container.has(plugin.getFlagKey(), PersistentDataType.BYTE);
     }
 
+    /**
+     * создание сущности
+     * @param loc - позиция в которой будет создана пушка
+     * @param type - тип сущности (enderman, iron_golem и т.п)
+     * @return сущность пушки
+     */
     public Entity create(Location loc, String type){
 
         NMSEnity a = null;//без этой строчки оно работать не хочет
         try {
-            a = new NMSEnity(loc, EntityTypes.a("minecraft:" + new StringBuilder(type).substring(17)).orElseThrow());
+            a = new NMSEnity(loc, EntityTypes.a("minecraft:" + type).orElseThrow());
         } catch (Exception e) {
             throw new NullPointerException("тип указан неверно");
         }
@@ -91,18 +114,23 @@ public class ArtGunStand implements Serializable {
     }
 
 
-    //todo переписать без type
     public Entity create(Location loc) {
-        return create(loc, type.f());
+        return create(loc, new StringBuilder(type.f()).substring(17));
     }
 
 
-     
+    /**
+     * проверка на сущность пушки
+     * @return true-если сущность != null
+     */
     public boolean isExist(){
         return stand != null;
     }
 
-     
+    /**
+     * получить сущность пушки
+     * @return сущность пушки
+     */
     public Entity getEntity(){
         return stand;
     }
