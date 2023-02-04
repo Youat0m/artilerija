@@ -12,8 +12,14 @@ public class SummonManager implements CommandExecutor {
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if(sender instanceof Player p){
             if (args.length > 3) {
-                ArtGunStand gun = new ArtGunStand(Float.parseFloat(args[0]),
-                        Float.parseFloat(args[1]), args[2], Short.parseShort(args[3]));
+                ArtGunStand gun = null;
+                try {
+                    gun = new ArtGunStand(Float.parseFloat(args[0]),
+                            Float.parseFloat(args[1]), args[2], Short.parseShort(args[3]));
+                } catch (NumberFormatException e) {
+                    p.sendMessage("числа указаны не верно");
+                    p.sendMessage(e.getMessage());
+                }
                 if(args.length > 4) {
                     try {
                         gun.create(p.getLocation(), args[4]);
