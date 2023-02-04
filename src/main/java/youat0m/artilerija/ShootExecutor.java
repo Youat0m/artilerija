@@ -12,7 +12,7 @@ public class ShootExecutor implements CommandExecutor {
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if(sender instanceof Player p){
             if(p.getTargetEntity(3) != null && ArtGunStand.check(p.getTargetEntity(3))){
-                new ArtGunStand(p.getTargetEntity(3)).shoot();
+                ArtGunStand.getGun(p.getTargetEntity(3)).shoot();
             }else
                 p.sendMessage("вы должны смотреть на установку");
         }else

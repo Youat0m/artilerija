@@ -13,7 +13,7 @@ public class PointExecutor implements CommandExecutor {
         if (sender instanceof Player p) {
             if (args.length > 1) {
                 if(p.getTargetEntity(3) != null && ArtGunStand.check(p.getTargetEntity(3))){
-                    ArtGunStand gun = new ArtGunStand(p.getTargetEntity(3));
+                    ArtGunStand gun = ArtGunStand.getGun(p.getTargetEntity(3));
                     try {
                         gun.point(Float.parseFloat(args[0]), Float.parseFloat(args[1]));
                         return true;

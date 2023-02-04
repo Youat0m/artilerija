@@ -34,10 +34,10 @@ public class NMSEnity extends EntityArmorStand {
         Player p = ((Player) CraftPlayer.getEntity(entityhuman.getWorld().getServer(), entityhuman));
         ItemStack stack = p.getInventory().getItemInMainHand();
         if(Cartridge.getProjectileFromItem(stack).isPresent()){
-            ReloadExecutor.reload(p, new ArtGunStand(this.getBukkitEntity()));
+            ReloadExecutor.reload(p, ArtGunStand.getGun(this.getBukkitEntity()));
             return EnumInteractionResult.SUCCESS;
         }else{
-            new ArtGunStand(this.getBukkitEntity()).shoot();
+            ArtGunStand.getGun(this.getBukkitEntity()).shoot();
         }
         return EnumInteractionResult.FAIL;//в теории это мало что делает
     }

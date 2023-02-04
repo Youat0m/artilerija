@@ -17,11 +17,8 @@ public final class Artilerija extends JavaPlugin {
         instanse = this;
     }
 
-    private final NamespacedKey spreadKey = new NamespacedKey(this, "spread");
-    private final NamespacedKey maxChargeKey = new NamespacedKey(this, "maxCharge");
     private final NamespacedKey projectileKey = new NamespacedKey(this, "projectile");
-    private final NamespacedKey cooldownKey = new NamespacedKey(this, "cooldown");
-    private final NamespacedKey flagKey = new NamespacedKey(this, "isLoading");
+    private final NamespacedKey artKey = new NamespacedKey(this, "gunStand");
 
 
     @Override
@@ -84,7 +81,7 @@ public final class Artilerija extends JavaPlugin {
         getServer().getWorld("world").getEntities().forEach(entity -> {
             if (ArtGunStand.check(entity)) {
 
-                list.add(new SerializedGun(new ArtGunStand(entity)));
+                list.add(new SerializedGun(ArtGunStand.getGun(entity)));
                 entity.remove();
             }
         });
@@ -109,23 +106,11 @@ public final class Artilerija extends JavaPlugin {
         return instanse;
     }
 
-    public NamespacedKey getMaxChargeKey() {
-        return maxChargeKey;
-    }
-
-    public NamespacedKey getSpreadKey() {
-        return spreadKey;
-    }
-
     public NamespacedKey getProjectileKey() {
         return projectileKey;
     }
 
-    public NamespacedKey getCooldownKey() {
-        return cooldownKey;
-    }
-
-    public NamespacedKey getFlagKey() {
-        return flagKey;
+    public NamespacedKey getArtKey() {
+        return artKey;
     }
 }

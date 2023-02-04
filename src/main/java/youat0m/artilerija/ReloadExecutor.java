@@ -15,7 +15,7 @@ public class ReloadExecutor implements CommandExecutor {
         if (sender instanceof Player p) {
             Entity stand = p.getTargetEntity(3);
             if(ArtGunStand.check(stand)){
-                reload(p, new ArtGunStand(stand));
+                reload(p, ArtGunStand.getGun(stand));
                 return true;
             }else
                 sender.sendMessage("вы должны смотреть на установку");
