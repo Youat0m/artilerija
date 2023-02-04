@@ -3,13 +3,11 @@ package youat0m.artilerija.Object;
 import net.minecraft.server.v1_16_R3.EntityTypes;
 import org.bukkit.*;
 import org.bukkit.craftbukkit.v1_16_R3.CraftWorld;
-import org.bukkit.craftbukkit.v1_16_R3.entity.CraftEntity;
 import org.bukkit.entity.Arrow;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.event.entity.CreatureSpawnEvent;
 import org.bukkit.persistence.PersistentDataContainer;
-import org.bukkit.persistence.PersistentDataType;
 import youat0m.artilerija.Artilerija;
 import youat0m.artilerija.Utils.SerializedGun;
 import youat0m.artilerija.nms.NMSEnity;
@@ -45,28 +43,16 @@ public class ArtGunStand implements Serializable{
         this.type = type;
     }
 
-    public ArtGunStand(Entity entity) throws NullPointerException{
+    public static ArtGunStand getGun(Entity entity){
         if(!check(entity)) throw new NullPointerException();
         PersistentDataContainer container = entity.getPersistentDataContainer();
-        this.stand = entity;
-        ArtGunStand gunStand = container.get(plugin.getArtKey(), SerializedGun.serializedGun);
-        this.spread = gunStand.spread;
-        this.maxCharge = gunStand.maxCharge;
-        this.cartridge = gunStand.cartridge;
-        this.name = stand.getCustomName();
-        this.cooldown = container.get(ArtGunStand.plugin.getCooldownKey(), PersistentDataType.SHORT);
-        this.isLoading = container.get(plugin.getFlagKey(), PersistentDataType.BYTE) != 0;
-        this.type = ((CraftEntity)entity).getHandle().getEntityType();
+        return container.get(plugin.getArtKey(), SerializedGun.serializedGun);
     }
 
     public static boolean check(Entity entity){
         if(entity == null) return false;
         PersistentDataContainer container = entity.getPersistentDataContainer();
-        return container.has(plugin.getSpreadKey(), PersistentDataType.FLOAT) &&
-                container.has(plugin.getProjectileKey(), Cartridge.getEmpty()) &&
-                container.has(plugin.getMaxChargeKey(), PersistentDataType.FLOAT) &&
-                container.has(plugin.getCooldownKey(), PersistentDataType.SHORT) &&
-                container.has(plugin.getFlagKey(), PersistentDataType.BYTE);
+        return container.has(plugin.getArtKey(), SerializedGun.serializedGun);
     }
 
     public Entity create(Location loc, String type){
@@ -80,23 +66,16 @@ public class ArtGunStand implements Serializable{
         stand = a.getBukkitEntity();
         ((CraftWorld)loc.getWorld()).getHandle().addEntity(a, CreatureSpawnEvent.SpawnReason.CUSTOM);
         PersistentDataContainer container = stand.getPersistentDataContainer();
-        container.set(plugin.getSpreadKey(), PersistentDataType.FLOAT, spread);
-        container.set(plugin.getMaxChargeKey(), PersistentDataType.FLOAT, maxCharge);
-        container.set(plugin.getProjectileKey(), Cartridge.getEmpty(), cartridge);
-        container.set(plugin.getCooldownKey(), PersistentDataType.SHORT, cooldown);
-        container.set(plugin.getFlagKey(), PersistentDataType.BYTE, (byte)(isLoading?1:0));
+        container.set(plugin.getArtKey(), SerializedGun.serializedGun, this);
         stand.setCustomNameVisible(true);
         stand.setCustomName(name);
         return this.stand;
     }
 
 
-    //todo переписать без type
     public Entity create(Location loc) {
         return create(loc, type.f());
     }
-
-
      
     public boolean isExist(){
         return stand != null;
@@ -155,8 +134,7 @@ public class ArtGunStand implements Serializable{
         if(!isLoading){
             if(cooldown != 0){
                 isLoading = true;
-                if(isExist()) stand.getPersistentDataContainer().set(plugin.getFlagKey(), PersistentDataType.BYTE,
-                        (byte)1);
+                upDate();
                 Bukkit.getScheduler().runTaskLater(plugin, () -> reloadGun(cartridge1), cooldown);
             }else
                 reloadGun(cartridge1);
@@ -173,13 +151,15 @@ public class ArtGunStand implements Serializable{
             this.cartridge = cartridge1;
         }
         if (isExist()) {
-            stand.getPersistentDataContainer().set(plugin.getProjectileKey(), Cartridge.getEmpty(), cartridge);
             stand.getLocation().getWorld().playSound(stand.getLocation(), Sound.BLOCK_ANVIL_PLACE, 10, 1);
-            if(isExist()) stand.getPersistentDataContainer().set(plugin.getFlagKey(), PersistentDataType.BYTE,
-                    (byte)1);
         }
         isLoading = false;
+        upDate();
 
+    }
+    public void upDate(){
+        if(isExist())
+            stand.getPersistentDataContainer().set(plugin.getArtKey(), SerializedGun.serializedGun, this);
     }
 
      public Boolean shoot(){
@@ -197,8 +177,7 @@ public class ArtGunStand implements Serializable{
             setCartridge(Cartridge.getEmpty());
             loc.getWorld().playSound(loc, Sound.ENTITY_GENERIC_EXPLODE, 10, 1.25f);
             loc.getWorld().spawnParticle(Particle.EXPLOSION_HUGE, loc, 3);
-            if(isExist())
-                getEntity().getPersistentDataContainer().set(Artilerija.getInstance().getProjectileKey(), Cartridge.getEmpty(), getCartridge());
+            upDate();
             return true;
         }
         return false;
