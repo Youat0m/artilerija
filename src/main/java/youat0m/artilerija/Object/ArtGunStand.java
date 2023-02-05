@@ -10,6 +10,7 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.CreatureSpawnEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import youat0m.artilerija.Artilerija;
@@ -229,9 +230,10 @@ public class ArtGunStand implements Serializable{
 
     public ItemStack toItem(){
         ItemStack stack = new ItemStack(Material.HEART_OF_THE_SEA, 1);
-        PersistentDataContainer container = stack.getItemMeta().getPersistentDataContainer();
-        container.set(typeKey, PersistentDataType.STRING, new StringBuilder(type.f()).substring(17));
-        container.set(plugin.getArtKey(), SerializedGun.serializedGun, this);
+        ItemMeta container = stack.getItemMeta();
+        container.getPersistentDataContainer().set(typeKey, PersistentDataType.STRING, new StringBuilder(type.f()).substring(17));
+        container.getPersistentDataContainer().set(plugin.getArtKey(), SerializedGun.serializedGun, this);
+        stack.setItemMeta(container);
         if(isExist()) stand.remove();
         return stack;
     }
