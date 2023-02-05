@@ -5,6 +5,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.plugin.java.JavaPlugin;
 import youat0m.artilerija.Object.ArtGunStand;
 import youat0m.artilerija.Utils.SerializedGun;
+import youat0m.artilerija.commands.*;
 
 import java.io.*;
 import java.util.ArrayList;
@@ -50,6 +51,8 @@ public final class Artilerija extends JavaPlugin {
             getCommand("createProjectile").setExecutor(new CreateProjectile());
             getCommand("reloadGun").setExecutor(new ReloadExecutor());
             getCommand("pointGun").setExecutor(new PointExecutor());
+            getCommand("setArt").setExecutor(new SummonerExecutor());
+            getCommand("getItem").setExecutor(new ItemExecutor());
         }
 //        if(getConfig().getBoolean("dummyPlugin.crafts")){
 //            registerCrafts();

@@ -1,4 +1,4 @@
-package youat0m.artilerija;
+package youat0m.artilerija.commands;
 
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;

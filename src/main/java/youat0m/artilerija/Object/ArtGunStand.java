@@ -9,7 +9,9 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.CreatureSpawnEvent;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataContainer;
+import org.bukkit.persistence.PersistentDataType;
 import youat0m.artilerija.Artilerija;
 import youat0m.artilerija.Utils.SerializedGun;
 import youat0m.artilerija.nms.NMSEnity;
@@ -18,7 +20,6 @@ import java.io.Serializable;
 
 public class ArtGunStand implements Serializable{
 
-    //todo переписать под персистент дата контайнер
     private final static Artilerija plugin = Artilerija.getInstance();
 
     private final float maxCharge;
@@ -29,6 +30,9 @@ public class ArtGunStand implements Serializable{
     private transient EntityTypes<?> type;
     private boolean isLoading;
     private final short cooldown;
+
+    //колхоз
+    private static NamespacedKey typeKey = new NamespacedKey(plugin, "typeKey");
 
     /**
      *
@@ -71,6 +75,12 @@ public class ArtGunStand implements Serializable{
         PersistentDataContainer container = entity.getPersistentDataContainer();
         return container.has(plugin.getArtKey(), SerializedGun.serializedGun);
     }
+    public static boolean check(ItemStack stack) {
+        PersistentDataContainer container = stack.getItemMeta().getPersistentDataContainer();
+        return container.has(plugin.getArtKey(), SerializedGun.serializedGun) &&
+                container.has(typeKey, PersistentDataType.STRING);
+    }
+
 
     /**
      * создание сущности
@@ -216,6 +226,25 @@ public class ArtGunStand implements Serializable{
         return false;
     }
 
+
+    public ItemStack toItem(){
+        ItemStack stack = new ItemStack(Material.HEART_OF_THE_SEA, 1);
+        PersistentDataContainer container = stack.getItemMeta().getPersistentDataContainer();
+        container.set(typeKey, PersistentDataType.STRING, new StringBuilder(type.f()).substring(17));
+        container.set(plugin.getArtKey(), SerializedGun.serializedGun, this);
+        if(isExist()) stand.remove();
+        return stack;
+    }
+
+    public static ArtGunStand fromItem(ItemStack stack){
+        if(check(stack)){
+            PersistentDataContainer container = stack.getItemMeta().getPersistentDataContainer();
+            ArtGunStand gunStand = container.get(plugin.getArtKey(), SerializedGun.serializedGun);
+            gunStand.type = EntityTypes.a("minecraft:" + container.get(typeKey, PersistentDataType.STRING)).orElseThrow();
+            return gunStand;
+        }
+        throw new IllegalArgumentException("Stack don't include arta");
+    }
 
 
 

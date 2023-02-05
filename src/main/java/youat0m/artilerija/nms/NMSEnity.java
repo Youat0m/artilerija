@@ -10,7 +10,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import youat0m.artilerija.Object.ArtGunStand;
 import youat0m.artilerija.Object.Cartridge;
-import youat0m.artilerija.ReloadExecutor;
+import youat0m.artilerija.commands.ReloadExecutor;
 
 public class NMSEnity extends EntityArmorStand {
 
