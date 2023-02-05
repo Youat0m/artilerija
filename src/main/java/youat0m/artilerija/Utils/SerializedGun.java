@@ -24,6 +24,7 @@ public record SerializedGun(ArtGunStand stand, String world, double x, double y,
 
     public void create(){
         stand.create(new Location(Artilerija.getInstance().getServer().getWorld(world), x, y, z), new StringBuilder(type).substring(17));
+
     }
 
     @Override

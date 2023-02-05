@@ -19,6 +19,7 @@ public class SummonManager implements CommandExecutor {
                 } catch (NumberFormatException e) {
                     p.sendMessage("числа указаны не верно");
                     p.sendMessage(e.getMessage());
+                    return false;
                 }
                 if(args.length > 4) {
                     try {

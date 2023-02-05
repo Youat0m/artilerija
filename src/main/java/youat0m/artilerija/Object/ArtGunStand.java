@@ -3,6 +3,7 @@ package youat0m.artilerija.Object;
 import net.minecraft.server.v1_16_R3.EntityTypes;
 import org.bukkit.*;
 import org.bukkit.craftbukkit.v1_16_R3.CraftWorld;
+import org.bukkit.craftbukkit.v1_16_R3.entity.CraftEntity;
 import org.bukkit.entity.Arrow;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
@@ -25,7 +26,7 @@ public class ArtGunStand implements Serializable{
     private Cartridge cartridge = Cartridge.getEmpty();
     private transient Entity stand;
     private final String name;
-    private final transient EntityTypes<?> type;
+    private transient EntityTypes<?> type;
     private boolean isLoading;
     private final short cooldown;
 
@@ -54,7 +55,10 @@ public class ArtGunStand implements Serializable{
     public static ArtGunStand getGun(Entity entity){
         if(!check(entity)) throw new NullPointerException();
         PersistentDataContainer container = entity.getPersistentDataContainer();
-        return container.get(plugin.getArtKey(), SerializedGun.serializedGun);
+        ArtGunStand gun = container.get(plugin.getArtKey(), SerializedGun.serializedGun);
+        gun.stand = entity;
+        gun.type = ((CraftEntity)entity).getHandle().getEntityType();
+        return gun;
     }
 
     /**
@@ -73,18 +77,19 @@ public class ArtGunStand implements Serializable{
      * @param loc - позиция в которой будет создана пушка
      * @param type - тип сущности (enderman, iron_golem и т.п)
      * @return сущность пушки
-     */
+     **/
+    //todo переписать без type
     public Entity create(Location loc, String type){
 
         NMSEnity a = null;//без этой строчки оно работать не хочет
         try {
             a = new NMSEnity(loc, EntityTypes.a("minecraft:" + type).orElseThrow());
+            this.type = EntityTypes.a("minecraft:" + type).orElseThrow();
         } catch (Exception e) {
             throw new NullPointerException("тип указан неверно");
         }
         stand = a.getBukkitEntity();
         ((CraftWorld)loc.getWorld()).getHandle().addEntity(a, CreatureSpawnEvent.SpawnReason.CUSTOM);
-        PersistentDataContainer container = stand.getPersistentDataContainer();
         upDate();
         stand.setCustomNameVisible(true);
         stand.setCustomName(name);
