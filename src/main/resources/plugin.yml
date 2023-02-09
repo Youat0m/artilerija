@@ -14,3 +14,7 @@ commands:
     usage: /reloadGun
   pointGun:
     usage: /point [pitch] [yaw]
+  pickUpArt:
+    usage: /pickUpArt
+  setUpArt:
+    usage: /setUpArt

@@ -30,43 +30,28 @@ public final class Artilerija extends JavaPlugin {
 
 
         if (file.exists()) {
-            try(ObjectInputStream inputStream = new ObjectInputStream(new FileInputStream(file)))
-            {
-                ((ArrayList<SerializedGun>)inputStream.readObject()).forEach(SerializedGun::create);
-            }
-            catch(IOException ex){
+            try (ObjectInputStream inputStream = new ObjectInputStream(new FileInputStream(file))) {
+                ((ArrayList<SerializedGun>) inputStream.readObject()).forEach(SerializedGun::create);
+            } catch (IOException ex) {
                 ex.printStackTrace();
-            }
-            catch (ClassNotFoundException e){
+            } catch (ClassNotFoundException e) {
                 getLogger().warning("файл arta.bin повреждён");
                 e.printStackTrace();
             }
-        }else
+        } else
             getLogger().info("запись о установках отсутствует");
 
         getServer().getPluginManager().registerEvents(new ExplosionHandler(), this);
-        if(getConfig().getBoolean("dummyPlugin.commands")) {
+        if (getConfig().getBoolean("dummyPlugin.commands")) {
             getCommand("shoot").setExecutor(new ShootExecutor());
             getCommand("summonArt").setExecutor(new SummonManager());
             getCommand("createProjectile").setExecutor(new CreateProjectile());
             getCommand("reloadGun").setExecutor(new ReloadExecutor());
             getCommand("pointGun").setExecutor(new PointExecutor());
+            getCommand("setUpArt").setExecutor(new SetUpExecutor());
+            getCommand("pickUpArt").setExecutor(new ItemExecutor());
         }
-//        if(getConfig().getBoolean("dummyPlugin.crafts")){
-//            registerCrafts();
-//        }
     }
-
-//    private void registerCrafts() {
-//        ShapedRecipe cartridgeResipe = new ShapedRecipe(new NamespacedKey(this, "cartridge"),
-//                Cartridge.createItem(5, 5, 15));
-//        cartridgeResipe.shape(" 0 ", "ipi", "ppp");
-//        cartridgeResipe.setIngredient('p', Material.GUNPOWDER);
-//        cartridgeResipe.setIngredient('0', Material.TNT);
-//        cartridgeResipe.setIngredient('i', Material.IRON_INGOT);
-//
-//        Bukkit.addRecipe(cartridgeResipe);
-//    }
 
     @Override
     public void onDisable() {
