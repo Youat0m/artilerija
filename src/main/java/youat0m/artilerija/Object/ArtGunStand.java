@@ -1,5 +1,6 @@
 package youat0m.artilerija.Object;
 
+import net.kyori.adventure.text.Component;
 import net.minecraft.server.v1_16_R3.EntityTypes;
 import org.bukkit.*;
 import org.bukkit.craftbukkit.v1_16_R3.CraftWorld;
@@ -230,10 +231,12 @@ public class ArtGunStand implements Serializable{
 
     public ItemStack toItem(){
         ItemStack stack = new ItemStack(Material.HEART_OF_THE_SEA, 1);
-        ItemMeta container = stack.getItemMeta();
-        container.getPersistentDataContainer().set(typeKey, PersistentDataType.STRING, new StringBuilder(type.f()).substring(17));
-        container.getPersistentDataContainer().set(plugin.getArtKey(), SerializedGun.serializedGun, this);
-        stack.setItemMeta(container);
+        ItemMeta meta = stack.getItemMeta();
+        meta.displayName(Component.text("артиллерия в кармане"));
+        PersistentDataContainer container = meta.getPersistentDataContainer();
+        container.set(typeKey, PersistentDataType.STRING, new StringBuilder(type.f()).substring(17));
+        container.set(plugin.getArtKey(), SerializedGun.serializedGun, this);
+        stack.setItemMeta(meta);
         if(isExist()) stand.remove();
         return stack;
     }
