@@ -24,6 +24,7 @@ public class SetUpExecutor implements CommandExecutor {
                     ArtGunStand stand = ArtGunStand.fromItem(stack);
                     stand.create(loc);
                 }, 160);
+                return true;
             }else
                 p.sendMessage("возьмите в руки установку");
         } else

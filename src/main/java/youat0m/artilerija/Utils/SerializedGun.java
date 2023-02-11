@@ -14,17 +14,12 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.Serializable;
 
-public record SerializedGun(ArtGunStand stand, String world, double x, double y, double z, String type) implements Serializable, PersistentDataType<byte[], ArtGunStand> {
+public record SerializedGun(ArtGunStand stand, String type) implements Serializable, PersistentDataType<byte[], ArtGunStand> {
 
-    public static SerializedGun serializedGun = new SerializedGun(null, null, 0, 0, 0, null);
+    public static SerializedGun serializedGun = new SerializedGun(null, null);
 
     public SerializedGun(ArtGunStand artGunStand){
-        this(artGunStand, artGunStand.getEntity().getLocation().getWorld().getName(), artGunStand.getEntity().getLocation().getX(), artGunStand.getEntity().getLocation().getY(), artGunStand.getEntity().getLocation().getZ(), artGunStand.getType().f());
-    }
-
-    public void create(){
-        stand.create(new Location(Artilerija.getInstance().getServer().getWorld(world), x, y, z), new StringBuilder(type).substring(17));
-
+        this(artGunStand, artGunStand.getType().f());
     }
 
     @Override

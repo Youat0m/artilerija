@@ -4,6 +4,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
 import org.bukkit.plugin.java.JavaPlugin;
 import youat0m.artilerija.Object.ArtGunStand;
+import youat0m.artilerija.Utils.ExstendSerializedGun;
 import youat0m.artilerija.Utils.SerializedGun;
 import youat0m.artilerija.commands.*;
 
@@ -31,7 +32,7 @@ public final class Artilerija extends JavaPlugin {
 
         if (file.exists()) {
             try (ObjectInputStream inputStream = new ObjectInputStream(new FileInputStream(file))) {
-                ((ArrayList<SerializedGun>) inputStream.readObject()).forEach(SerializedGun::create);
+                ((ArrayList<ExstendSerializedGun>) inputStream.readObject()).forEach(ExstendSerializedGun::create);
             } catch (IOException ex) {
                 ex.printStackTrace();
             } catch (ClassNotFoundException e) {
@@ -50,6 +51,7 @@ public final class Artilerija extends JavaPlugin {
             getCommand("pointGun").setExecutor(new PointExecutor());
             getCommand("setUpArt").setExecutor(new SetUpExecutor());
             getCommand("pickUpArt").setExecutor(new ItemExecutor());
+            getCommand("giveArt").setExecutor(new GiveExecutor());
         }
     }
 
@@ -63,11 +65,11 @@ public final class Artilerija extends JavaPlugin {
         }
 
 
-        ArrayList<SerializedGun> list = new ArrayList<>();
+        ArrayList<ExstendSerializedGun> list = new ArrayList<>();
         getServer().getWorld("world").getEntities().forEach(entity -> {
             if (ArtGunStand.check(entity)) {
 
-                list.add(new SerializedGun(ArtGunStand.getGun(entity)));
+                list.add(new ExstendSerializedGun(ArtGunStand.getGun(entity)));
                 entity.remove();
             }
         });

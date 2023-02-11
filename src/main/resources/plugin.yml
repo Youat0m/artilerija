@@ -18,3 +18,5 @@ commands:
     usage: /pickUpArt
   setUpArt:
     usage: /setUpArt
+  giveArt:
+    usage: /giveArt <максимальный заряд> <разброс) <имя> <время перезарядки> [тип сущности](husk, enderman и т.д) <игрок>

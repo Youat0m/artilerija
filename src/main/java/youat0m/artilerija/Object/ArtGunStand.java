@@ -127,7 +127,11 @@ public class ArtGunStand implements Serializable{
      * @return сущность пушки
      */
     public Entity getEntity(){
-        return stand;
+        if (isExist()) {
+            return stand;
+        }else {
+            return stand;
+        }
     }
 
      
