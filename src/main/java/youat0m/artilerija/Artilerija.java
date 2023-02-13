@@ -46,7 +46,7 @@ public final class Artilerija extends JavaPlugin {
         if (getConfig().getBoolean("dummyPlugin.commands")) {
             getCommand("shoot").setExecutor(new ShootExecutor());
             getCommand("summonArt").setExecutor(new SummonManager());
-            getCommand("createProjectile").setExecutor(new CreateProjectile());
+            getCommand("giveAmmo").setExecutor(new CreateProjectile());
             getCommand("reloadGun").setExecutor(new ReloadExecutor());
             getCommand("pointGun").setExecutor(new PointExecutor());
             getCommand("setUpArt").setExecutor(new SetUpExecutor());

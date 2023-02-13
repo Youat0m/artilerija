@@ -10,10 +10,10 @@ commands:
     permission: artilerija.summon
     permission-message:  у вас нет прав
     usage: /summonart <максимальный заряд> <разброс) <имя> <время перезарядки> [тип сущности](husk, enderman и т.д)
-  createProjectile:
+  giveAmmo:
     permission: artilerija.projectile
     permission-message: у вас нет прав
-    usage: /createammo <игрок> <Weight> <Power> <charge> [type]{HEI, In}
+    usage: /giveAmmo <игрок> <Weight> <Power> <charge> [type]{HEI, In}
   reloadGun:
     usage: /reloadGun
   pointGun:
