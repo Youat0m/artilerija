@@ -13,7 +13,7 @@ commands:
   createProjectile:
     permission: artilerija.projectile
     permission-message: у вас нет прав
-    usage: /createammo <Weight> <Power> <charge> [type]{HEI, In}
+    usage: /createammo <игрок> <Weight> <Power> <charge> [type]{HEI, In}
   reloadGun:
     usage: /reloadGun
   pointGun:
