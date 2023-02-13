@@ -7,8 +7,12 @@ commands:
   shoot:
     usage: /shoot
   summonArt:
+    permission: artilerija.summon
+    permission-message:  у вас нет прав
     usage: /summonart <максимальный заряд> <разброс) <имя> <время перезарядки> [тип сущности](husk, enderman и т.д)
   createProjectile:
+    permission: artilerija.projectile
+    permission-message: у вас нет прав
     usage: /createammo <Weight> <Power> <charge> [type]{HEI, In}
   reloadGun:
     usage: /reloadGun
@@ -19,4 +23,6 @@ commands:
   setUpArt:
     usage: /setUpArt
   giveArt:
+    permission: artilerija.giveArt
+    permission-message: у вас нет прав
     usage: /giveArt <максимальный заряд> <разброс) <имя> <время перезарядки> [тип сущности](husk, enderman и т.д) <игрок>
