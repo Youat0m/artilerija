@@ -21,8 +21,8 @@ public class HEICartidge extends Cartridge implements ICartridge{
     }
 
     @Override
-    public ItemStack createItem() {
-        return _createItem(Component.text("ОФ снаряд").color(NamedTextColor.AQUA), 33371502);
+    public ItemStack createItem(int count) {
+        return _createItem(Component.text("ОФ снаряд").color(NamedTextColor.AQUA), 33371502, count);
     }
 
     @Override

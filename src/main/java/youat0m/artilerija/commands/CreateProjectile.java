@@ -13,29 +13,29 @@ import youat0m.artilerija.Object.IncendiaryCartridge;
 public class CreateProjectile implements CommandExecutor {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
-         if (args.length >= 4) {
+         if (args.length >= 5) {
          Player p = Bukkit.getPlayer(args[0]);
          if(p == null) {
             sender.sendMessage("игрок не найден");
             return false;
          }
             try {
-                if(args.length > 4) {
+                if(args.length > 5) {
                     switch (args[4]) {
                         case "hei", "HEI" -> {
                             p.getInventory().addItem(new HEICartidge(Float.parseFloat(args[1]),
-                                    Float.parseFloat(args[2]), Float.parseFloat(args[3])).createItem());
+                                    Float.parseFloat(args[2]), Float.parseFloat(args[3])).createItem(Integer.parseInt(args[1])));
                             return true;
                         }
                         case "In" -> {
                             p.getInventory().addItem(new IncendiaryCartridge(Float.parseFloat(args[1]),
-                                    Float.parseFloat(args[2]), Float.parseFloat(args[3])).createItem());
+                                    Float.parseFloat(args[2]), Float.parseFloat(args[3])).createItem(Integer.parseInt(args[1])));
                             return true;
                         }
                     }
                 }
                 p.getInventory().addItem(new Cartridge(Float.parseFloat(args[1]),
-                        Float.parseFloat(args[2]), Float.parseFloat(args[3])).createItem());
+                        Float.parseFloat(args[2]), Float.parseFloat(args[3])).createItem(Integer.parseInt(args[1])));
                 return true;
             } catch (NumberFormatException e) {
                 p.sendMessage("числа указаны не верно");

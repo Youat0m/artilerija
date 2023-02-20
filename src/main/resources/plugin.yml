@@ -13,7 +13,7 @@ commands:
   giveAmmo:
     permission: artilerija.projectile
     permission-message: у вас нет прав
-    usage: /giveAmmo <игрок> <Weight> <Power> <charge> [type]{HEI, In}
+    usage: /giveAmmo <игрок> <Кол-во> <Weight> <Power> <charge> [type]{HEI, In}
   reloadGun:
     usage: /reloadGun
   pointGun:

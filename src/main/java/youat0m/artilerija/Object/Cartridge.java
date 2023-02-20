@@ -43,11 +43,11 @@ public class Cartridge implements ICartridge {
     }
 
 
-    public ItemStack createItem(){
-        return _createItem(Component.text("снаряд"), 33371501);
+    public ItemStack createItem(int count){
+        return _createItem(Component.text("снаряд"), 33371501, count);
     }
 
-    protected ItemStack _createItem(Component name, int customModelData){
+    protected ItemStack _createItem(Component name, int customModelData, int count){
         ItemStack projectile = new ItemStack(Material.POISONOUS_POTATO);
         ItemMeta meta = projectile.getItemMeta();
         meta.setCustomModelData(customModelData);
@@ -56,6 +56,7 @@ public class Cartridge implements ICartridge {
         PersistentDataContainer container = meta.getPersistentDataContainer();
         container.set(plugn.getProjectileKey(), getEmpty(), this);
         projectile.setItemMeta(meta);
+        projectile.setAmount(count);
         return projectile;
     }
 
