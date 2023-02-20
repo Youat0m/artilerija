@@ -194,7 +194,7 @@ public class ArtGunStand implements Serializable{
         if(cartridge1.getPower()==0 && cartridge1.getWeight() == 0 )
             this.cartridge.setCharge(cartridge1.getCharge());
         else if(!cartridge.equals(Cartridge.getEmpty())) {
-            stand.getWorld().dropItem(stand.getLocation(), cartridge.createItem());
+            stand.getWorld().dropItem(stand.getLocation(), cartridge.createItem(1));
             this.cartridge = cartridge1;
         }else {
             this.cartridge = cartridge1;
