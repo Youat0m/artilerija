@@ -42,7 +42,7 @@ public class Cartridge implements ICartridge {
         return empty;
     }
 
-
+    //todo вырезать к хуям
     public ItemStack createItem(int count){
         return _createItem(Component.text("снаряд"), 33371501, count);
     }
@@ -59,7 +59,7 @@ public class Cartridge implements ICartridge {
         projectile.setAmount(count);
         return projectile;
     }
-
+    //todo подумать ещё раз нужен ли здесь Optional
     public static Optional<Cartridge> getProjectileFromItem(ItemStack stack){
         if(stack.getItemMeta() != null && stack.getItemMeta().getPersistentDataContainer().has(plugn.getProjectileKey(), Cartridge.getEmpty())){
             return Optional.of(stack.getItemMeta().getPersistentDataContainer().get(plugn.getProjectileKey(), Cartridge.getEmpty()));

@@ -1,12 +1,10 @@
 package youat0m.artilerija.Utils;
 
-import org.bukkit.Location;
 import org.bukkit.persistence.PersistentDataAdapterContext;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.io.BukkitObjectInputStream;
 import org.bukkit.util.io.BukkitObjectOutputStream;
 import org.jetbrains.annotations.NotNull;
-import youat0m.artilerija.Artilerija;
 import youat0m.artilerija.Object.ArtGunStand;
 
 import java.io.ByteArrayInputStream;

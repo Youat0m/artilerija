@@ -77,6 +77,7 @@ public class ArtGunStand implements Serializable{
         PersistentDataContainer container = entity.getPersistentDataContainer();
         return container.has(plugin.getArtKey(), SerializedGun.serializedGun);
     }
+    //todo перенести в класс снаряда
     public static boolean check(ItemStack stack) {
         PersistentDataContainer container = stack.getItemMeta().getPersistentDataContainer();
         return container.has(plugin.getArtKey(), SerializedGun.serializedGun) &&
@@ -90,7 +91,8 @@ public class ArtGunStand implements Serializable{
      * @param type - тип сущности (enderman, iron_golem и т.п)
      * @return сущность пушки
      **/
-    //todo переписать без type
+
+    //todo удалить 1 перегрузку метода
     public Entity create(Location loc, String type){
 
         NMSEnity a = null;//без этой строчки оно работать не хочет
@@ -127,11 +129,7 @@ public class ArtGunStand implements Serializable{
      * @return сущность пушки
      */
     public Entity getEntity(){
-        if (isExist()) {
-            return stand;
-        }else {
-            return stand;
-        }
+        return stand;
     }
 
      
@@ -168,7 +166,7 @@ public class ArtGunStand implements Serializable{
     public EntityTypes<?> getType() {
         return type;
     }
-
+    //todo перенести на 2 уровень
     public void blowUp(){
         getEntity().getLocation().getWorld().createExplosion(getEntity().getLocation(),
                 getCartridge().getCharge());
@@ -178,6 +176,7 @@ public class ArtGunStand implements Serializable{
         return cartridge;
     }
 
+    //todo перенести на 2 уровень
     public void reload(Cartridge cartridge1, Player p){
         if(!isLoading){
             if(cooldown != 0){
@@ -232,7 +231,7 @@ public class ArtGunStand implements Serializable{
         return false;
     }
 
-
+    //todo 2 уровень
     public ItemStack toItem(){
         ItemStack stack = new ItemStack(Material.HEART_OF_THE_SEA, 1);
         ItemMeta meta = stack.getItemMeta();
@@ -244,7 +243,7 @@ public class ArtGunStand implements Serializable{
         if(isExist()) stand.remove();
         return stack;
     }
-
+    //todo 2 уровень
     public static ArtGunStand fromItem(ItemStack stack){
         if(check(stack)){
             PersistentDataContainer container = stack.getItemMeta().getPersistentDataContainer();
